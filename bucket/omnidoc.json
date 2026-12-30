@@ -1,0 +1,41 @@
+{
+    "version": "1.2.2",
+    "description": "Free offline Office suite (Word, Excel, PowerPoint, PDF) and 259-language layout-preserving document translator.",
+    "homepage": "https://omnidoc.top/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://omnidoc.top/terms"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/omnidocai/omnidoc/releases/download/v1.2.2/OmniDoc-1.2.2-Windows-x64-Setup.exe",
+            "hash": "f19a7981b275d2684cb35ae68a6eaf5dfc7a21c1a1f9cc46c2ab0a8165d8cca9"
+        }
+    },
+    "installer": {
+        "script": [
+            "Start-Process -FilePath \"$dir\\OmniDoc-1.2.2-Windows-x64-Setup.exe\" -ArgumentList \"--extract-to\", \"`\"$dir`\"\" -Wait -NoNewWindow",
+            "Remove-Item \"$dir\\OmniDoc-1.2.2-Windows-x64-Setup.exe\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": "OmniDoc.exe",
+    "shortcuts": [
+        [
+            "OmniDoc.exe",
+            "OmniDoc"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/omnidocai/omnidoc"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/omnidocai/omnidoc/releases/download/v$version/OmniDoc-$version-Windows-x64-Setup.exe",
+                "hash": {
+                    "url": "https://github.com/omnidocai/omnidoc/releases/download/v$version/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
