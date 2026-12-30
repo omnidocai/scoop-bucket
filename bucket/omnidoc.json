@@ -8,22 +8,14 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/omnidocai/omnidoc/releases/download/v1.2.2/OmniDoc-1.2.2-Windows-x64-Setup.exe",
-            "hash": "f19a7981b275d2684cb35ae68a6eaf5dfc7a21c1a1f9cc46c2ab0a8165d8cca9"
+            "url": "https://github.com/omnidocai/omnidoc/releases/download/v1.2.2/OmniDoc-1.2.2-Windows-x64-Portable.zip",
+            "hash": "ff6d31e1d4a8f2c6e093bed52de1c1ad73d4b27509f7f5ffa25f2823ce70daed"
         }
     },
-    "installer": {
-        "script": [
-            "$setup = (Get-ChildItem \"$dir\\OmniDoc-*-Windows-x64-Setup.exe\" | Select-Object -First 1).FullName",
-            "$p = Start-Process -FilePath $setup -ArgumentList @('--extract-to', \"$dir\\app\") -Wait -PassThru",
-            "if ($p.ExitCode -ne 0) { throw \"OmniDoc extract failed: $($p.ExitCode)\" }",
-            "Remove-Item $setup -Force"
-        ]
-    },
-    "bin": "app\\OmniDoc.exe",
+    "bin": "OmniDoc.exe",
     "shortcuts": [
         [
-            "app\\OmniDoc.exe",
+            "OmniDoc.exe",
             "OmniDoc"
         ]
     ],
@@ -33,7 +25,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/omnidocai/omnidoc/releases/download/v$version/OmniDoc-$version-Windows-x64-Setup.exe",
+                "url": "https://github.com/omnidocai/omnidoc/releases/download/v$version/OmniDoc-$version-Windows-x64-Portable.zip",
                 "hash": {
                     "url": "https://github.com/omnidocai/omnidoc/releases/download/v$version/SHA256SUMS.txt"
                 }
