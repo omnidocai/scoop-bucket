@@ -14,14 +14,16 @@
     },
     "installer": {
         "script": [
-            "Start-Process -FilePath \"$dir\\OmniDoc-1.2.2-Windows-x64-Setup.exe\" -ArgumentList \"--extract-to\", \"`\"$dir`\"\" -Wait -NoNewWindow",
-            "Remove-Item \"$dir\\OmniDoc-1.2.2-Windows-x64-Setup.exe\" -Force -ErrorAction SilentlyContinue"
+            "$setup = (Get-ChildItem \"$dir\\OmniDoc-*-Windows-x64-Setup.exe\" | Select-Object -First 1).FullName",
+            "$p = Start-Process -FilePath $setup -ArgumentList @('--extract-to', \"$dir\\app\") -Wait -PassThru",
+            "if ($p.ExitCode -ne 0) { throw \"OmniDoc extract failed: $($p.ExitCode)\" }",
+            "Remove-Item $setup -Force"
         ]
     },
-    "bin": "OmniDoc.exe",
+    "bin": "app\\OmniDoc.exe",
     "shortcuts": [
         [
-            "OmniDoc.exe",
+            "app\\OmniDoc.exe",
             "OmniDoc"
         ]
     ],
